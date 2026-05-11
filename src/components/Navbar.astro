@@ -1,0 +1,136 @@
+---
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: 'OpenDAW', href: '/daw' },
+  { label: 'OpenLink', href: '/link' },
+  { label: 'OpenVault', href: '/vault' },
+];
+---
+
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-text">OpenDev</span>
+    </a>
+    <div class="navbar-links">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: currentPath === item.href }]}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="https://github.com/youbanzhishi"
+        class="nav-link nav-github"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .navbar-brand:hover {
+    color: var(--color-text);
+  }
+
+  .brand-icon {
+    font-size: 1.4rem;
+    background: var(--gradient-accent-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-link {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+    background: var(--color-bg-card);
+  }
+
+  .nav-link.active {
+    color: var(--color-text);
+    background: var(--color-bg-card);
+  }
+
+  .nav-github {
+    margin-left: 8px;
+    border: 1px solid var(--color-border);
+  }
+
+  .nav-github:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  @media (max-width: 768px) {
+    .navbar-links {
+      gap: 4px;
+    }
+    .nav-link {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .nav-github {
+      margin-left: 4px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .navbar-links {
+      gap: 2px;
+    }
+    .nav-link {
+      padding: 5px 7px;
+      font-size: 0.75rem;
+    }
+  }
+</style>

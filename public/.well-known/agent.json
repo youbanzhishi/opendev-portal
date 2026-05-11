@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "name": "OpenDev",
+  "description": "AI原生的开源工具生态 — 让智能体直接接入每一个项目",
+  "version": "1.0.0",
+  "url": "https://opendev.dev",
+  "ecosystem": {
+    "philosophy": "AI-Native, Open First, Agent Ready",
+    "projects": [
+      {
+        "name": "OpenDAW",
+        "description": "AI原生的开源DAW",
+        "url": "https://opendev.dev/daw",
+        "agent_manifest": "https://api.opendaw.dev/.well-known/agent.json",
+        "source": "https://github.com/youbanzhishi/OpenDAW"
+      },
+      {
+        "name": "OpenLink",
+        "description": "智能体互联网的入口协议",
+        "url": "https://opendev.dev/link",
+        "agent_manifest": "https://api.openlink.dev/.well-known/agent.json",
+        "source": "https://github.com/youbanzhishi/OpenLink"
+      },
+      {
+        "name": "OpenVault",
+        "description": "3-2-1智能备份系统",
+        "url": "https://opendev.dev/vault",
+        "agent_manifest": "https://api.openvault.dev/.well-known/agent.json",
+        "source": "https://github.com/youbanzhishi/OpenVault"
+      }
+    ]
+  },
+  "links": {
+    "github": "https://github.com/youbanzhishi",
+    "documentation": "https://opendev.dev"
+  }
+}

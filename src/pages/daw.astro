@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+
+const features = [
+  {
+    icon: '🤖',
+    title: 'AI混音助手',
+    description: 'ModelBus统一LLM接入（OpenAI/Ollama/vLLM），用自然语言操控混音流程。',
+  },
+  {
+    icon: '🎛️',
+    title: '26+内置效果器',
+    description: 'VC-Plugin生态，从EQ到混响，从压缩到延迟，开箱即用。',
+  },
+  {
+    icon: '🎹',
+    title: 'JSFX兼容',
+    description: '直接跑Reaper自定义效果器，海量社区效果器即插即用。',
+  },
+  {
+    icon: '💻',
+    title: 'CLI+GUI双轨',
+    description: 'CLI给AI，GUI给人。同一个项目，两种交互方式自由切换。',
+  },
+  {
+    icon: '🔌',
+    title: 'Extension Registry',
+    description: '新功能=注册扩展，架构永不需要改。开发者友好，生态无限。',
+  },
+  {
+    icon: '🖥️',
+    title: '跨平台',
+    description: 'Desktop(WebUI+Tauri) / Docker / CLI，全平台覆盖。',
+  },
+];
+---
+
+<BaseLayout
+  title="OpenDAW — AI原生的开源DAW | OpenDev"
+  description="传统DAW你调参数，OpenDAW你跟AI说话。AI原生开源数字音频工作站，支持JSFX、ModelBus、CLI+GUI双轨。"
+>
+  <HeroSection
+    title="OpenDAW"
+    subtitle="AI原生的开源DAW"
+    description="传统DAW你调参数，OpenDAW你跟AI说话"
+    actions={[
+      { label: '快速开始', href: '#quickstart', variant: 'primary' },
+      { label: 'GitHub', href: 'https://github.com/youbanzhishi/OpenDAW', variant: 'secondary' },
+      { label: '文档', href: 'https://github.com/youbanzhishi/OpenDAW#readme', variant: 'ghost' },
+    ]}
+  />
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">核心特性</h2>
+      <p class="section-desc">AI不是附加功能，而是OpenDAW的基因</p>
+      <FeatureGrid features={features} columns={3} />
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" class="section" style="background: var(--color-bg-elevated);">
+    <div class="container">
+      <h2 class="section-title">快速开始</h2>
+      <p class="section-desc">一行命令，启动你的AI音乐工作站</p>
+      <div class="code-block-wrapper" style="max-width: 700px;">
+        <div class="code-block-header">
+          <span class="code-block-lang">bash</span>
+          <span class="copy-btn">复制</span>
+        </div>
+        <div class="code-block">
+          <pre><code><span class="comment"># Docker 一键部署</span>
+<span class="command">docker</span> run -d \
+  <span class="flag">-p</span> 8080:8080 \
+  <span class="flag">-v</span> ~/opendaw-data:/data \
+  <span class="string">ghcr.io/youbanzhishi/opendaw:latest</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title" style="margin-bottom: 12px;">准备好开始了吗？</h2>
+      <p class="section-desc" style="margin-left: auto; margin-right: auto; margin-bottom: 32px;">
+        加入OpenDAW社区，用AI重新定义音乐制作
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://github.com/youbanzhishi/OpenDAW" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub 仓库 →
+        </a>
+        <a href="https://github.com/youbanzhishi/OpenDAW#readme" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          阅读文档
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

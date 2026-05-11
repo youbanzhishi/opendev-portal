@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+
+const features = [
+  {
+    icon: '🛡️',
+    title: '3-2-1策略',
+    description: '3副本 + 2介质 + 1异地，专业级备份策略，数据永不丢失。',
+  },
+  {
+    icon: '🤖',
+    title: 'AI恢复',
+    description: '自然语言恢复 — "恢复上周的文档"，AI自动定位并还原。',
+  },
+  {
+    icon: '🔄',
+    title: '自愈',
+    description: '检测到损坏自动修复，无需人工介入，备份系统自己照顾自己。',
+  },
+  {
+    icon: '☁️',
+    title: '多后端',
+    description: 'Local / S3 / Cloudflare R2，灵活选择存储后端，不被锁定。',
+  },
+  {
+    icon: '📋',
+    title: '合规检查',
+    description: '自动评估备份健康度，生成合规报告，审计无忧。',
+  },
+  {
+    icon: '🔍',
+    title: '语义搜索',
+    description: '自然语言搜文件 — "去年年会的PPT"，AI帮你找到。',
+  },
+];
+---
+
+<BaseLayout
+  title="OpenVault — 3-2-1智能备份系统 | OpenDev"
+  description="狡兔三窟，AI守护，永不丢失。3-2-1备份策略 + AI智能管理，支持多后端、自愈、语义搜索。"
+>
+  <HeroSection
+    title="OpenVault"
+    subtitle="狡兔三窟，AI守护，永不丢失"
+    description="3-2-1备份策略 + AI智能管理"
+    actions={[
+      { label: '快速开始', href: '#quickstart', variant: 'primary' },
+      { label: 'GitHub', href: 'https://github.com/youbanzhishi/OpenVault', variant: 'secondary' },
+      { label: '文档', href: 'https://github.com/youbanzhishi/OpenVault#readme', variant: 'ghost' },
+    ]}
+  />
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">核心特性</h2>
+      <p class="section-desc">备份不是终点，永不丢失才是</p>
+      <FeatureGrid features={features} columns={3} />
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" class="section" style="background: var(--color-bg-elevated);">
+    <div class="container">
+      <h2 class="section-title">快速开始</h2>
+      <p class="section-desc">一行命令，守护你的数据安全</p>
+      <div class="code-block-wrapper" style="max-width: 700px;">
+        <div class="code-block-header">
+          <span class="code-block-lang">bash</span>
+          <span class="copy-btn">复制</span>
+        </div>
+        <div class="code-block">
+          <pre><code><span class="comment"># Docker 一键部署</span>
+<span class="command">docker</span> run -d \
+  <span class="flag">-p</span> 9090:9090 \
+  <span class="flag">-v</span> ~/openvault-data:/data \
+  <span class="string">ghcr.io/youbanzhishi/openvault:latest</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title" style="margin-bottom: 12px;">数据安全，从今天开始</h2>
+      <p class="section-desc" style="margin-left: auto; margin-right: auto; margin-bottom: 32px;">
+        不要等到数据丢失才后悔，现在就让AI守护你的备份
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://github.com/youbanzhishi/OpenVault" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub 仓库 →
+        </a>
+        <a href="https://github.com/youbanzhishi/OpenVault#readme" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          阅读文档
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

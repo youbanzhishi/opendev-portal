@@ -1,0 +1,107 @@
+---
+interface Props {
+  emoji: string;
+  name: string;
+  tagline: string;
+  features: string[];
+  href: string;
+  github: string;
+}
+
+const { emoji, name, tagline, features, href, github } = Astro.props;
+---
+
+<a href={href} class="project-card card">
+  <div class="project-emoji">{emoji}</div>
+  <h3 class="project-name">{name}</h3>
+  <p class="project-tagline">{tagline}</p>
+  <ul class="project-features">
+    {features.map(f => (
+      <li>{f}</li>
+    ))}
+  </ul>
+  <div class="project-footer">
+    <span class="project-link">了解更多 →</span>
+    <span class="badge">
+      <img src={`https://img.shields.io/github/stars/${github}?style=social`} alt="stars" loading="lazy" />
+    </span>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-text);
+    gap: 16px;
+  }
+
+  .project-card:hover {
+    color: var(--color-text);
+  }
+
+  .project-emoji {
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .project-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .project-tagline {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .project-features li {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .project-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+  }
+
+  .project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-link {
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+  }
+
+  .project-card:hover .project-link {
+    color: var(--color-accent-secondary);
+  }
+
+  .badge img {
+    height: 20px;
+  }
+</style>

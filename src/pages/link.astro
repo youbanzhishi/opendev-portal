@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+
+const features = [
+  {
+    icon: '🧭',
+    title: 'Context感知路由',
+    description: '同一URL，不同访问者不同结果。人类看网页，AI看结构化数据。',
+  },
+  {
+    icon: '📋',
+    title: 'Identity Card',
+    description: '人类看HTML名片，AI看JSON-LD身份。一份数据，两种呈现。',
+  },
+  {
+    icon: '🔌',
+    title: 'Extension Registry',
+    description: '新功能=注册扩展，架构永不需要改。协议层的无限扩展性。',
+  },
+  {
+    icon: '🤖',
+    title: 'Agent发现协议',
+    description: '/.well-known/agent.json，让智能体自动发现并接入你的服务。',
+  },
+  {
+    icon: '📊',
+    title: '访问统计',
+    description: '每个链接自带分析，了解人类和AI如何访问你的内容。',
+  },
+  {
+    icon: '🔗',
+    title: '条件路由',
+    description: '基于identity/device/location的智能匹配，精准内容分发。',
+  },
+];
+---
+
+<BaseLayout
+  title="OpenLink — 智能体互联网协议层 | OpenDev"
+  description="URL是人类互联网的入口协议，OpenLink是智能体互联网的入口协议。Context感知路由、Agent发现协议、Identity Card。"
+>
+  <HeroSection
+    title="OpenLink"
+    subtitle="智能体互联网的入口协议"
+    description="URL是人类互联网的入口协议，OpenLink是智能体互联网的入口协议"
+    actions={[
+      { label: '快速开始', href: '#quickstart', variant: 'primary' },
+      { label: 'GitHub', href: 'https://github.com/youbanzhishi/OpenLink', variant: 'secondary' },
+      { label: '文档', href: 'https://github.com/youbanzhishi/OpenLink#readme', variant: 'ghost' },
+    ]}
+  />
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">核心特性</h2>
+      <p class="section-desc">为智能体互联网重新定义每一个链接</p>
+      <FeatureGrid features={features} columns={3} />
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" class="section" style="background: var(--color-bg-elevated);">
+    <div class="container">
+      <h2 class="section-title">快速开始</h2>
+      <p class="section-desc">一行命令，让你的服务Agent Ready</p>
+      <div class="code-block-wrapper" style="max-width: 700px;">
+        <div class="code-block-header">
+          <span class="code-block-lang">bash</span>
+          <span class="copy-btn">复制</span>
+        </div>
+        <div class="code-block">
+          <pre><code><span class="comment"># Docker 一键部署</span>
+<span class="command">docker</span> run -d \
+  <span class="flag">-p</span> 3000:3000 \
+  <span class="flag">-v</span> ~/openlink-data:/data \
+  <span class="string">ghcr.io/youbanzhishi/openlink:latest</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title" style="margin-bottom: 12px;">连接智能体互联网</h2>
+      <p class="section-desc" style="margin-left: auto; margin-right: auto; margin-bottom: 32px;">
+        让你的服务成为智能体互联网的一个节点
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="https://github.com/youbanzhishi/OpenLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub 仓库 →
+        </a>
+        <a href="https://github.com/youbanzhishi/OpenLink#readme" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          阅读文档
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

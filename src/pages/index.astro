@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+
+const projects = [
+  {
+    emoji: '🎵',
+    name: 'OpenDAW',
+    tagline: 'AI原生的开源DAW',
+    features: ['AI混音助手', 'JSFX兼容', 'CLI+GUI双轨'],
+    href: '/daw',
+    github: 'youbanzhishi/OpenDAW',
+  },
+  {
+    emoji: '🔗',
+    name: 'OpenLink',
+    tagline: '智能体互联网协议层',
+    features: ['Context感知路由', 'Identity Card', 'Agent发现'],
+    href: '/link',
+    github: 'youbanzhishi/OpenLink',
+  },
+  {
+    emoji: '🛡️',
+    name: 'OpenVault',
+    tagline: '3-2-1智能备份系统',
+    features: ['AI恢复', '自愈', '合规检查'],
+    href: '/vault',
+    github: 'youbanzhishi/OpenVault',
+  },
+];
+
+const philosophy = [
+  {
+    icon: '🧬',
+    title: 'AI-Native',
+    description: '不是加上AI，而是从AI长出来。每一个功能、每一个交互，都从AI的视角重新定义。',
+  },
+  {
+    icon: '🔓',
+    title: 'Open First',
+    description: '开源不是策略，是基因。代码开放、协议开放、生态开放，从第一天起就是如此。',
+  },
+  {
+    icon: '🤖',
+    title: 'Agent Ready',
+    description: '每个项目智能体可直接接入。通过Agent发现协议，让AI成为一等公民。',
+  },
+];
+---
+
+<BaseLayout
+  title="OpenDev — AI原生的开源工具生态"
+  description="让AI融入每一行代码，让开源改变每一个工作流。OpenDAW、OpenLink、OpenVault，AI原生的开源工具生态。"
+>
+  <HeroSection
+    title="OpenDev"
+    subtitle="AI原生的开源工具生态"
+    description="让AI融入每一行代码，让开源改变每一个工作流"
+    actions={[
+      { label: '探索项目', href: '#projects', variant: 'primary' },
+      { label: 'GitHub', href: 'https://github.com/youbanzhishi', variant: 'secondary' },
+      { label: '开始使用', href: '#projects', variant: 'ghost' },
+    ]}
+  />
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">项目矩阵</h2>
+      <p class="section-desc">三个核心项目，覆盖创作、通信、安全三大领域</p>
+      <div class="grid-3">
+        {projects.map(p => (
+          <ProjectCard {...p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="section" style="background: var(--color-bg-elevated);">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title">核心理念</h2>
+      <p class="section-desc" style="margin-left: auto; margin-right: auto;">我们不只是在写代码，我们在定义AI时代的开源范式</p>
+      <FeatureGrid features={philosophy} columns={3} />
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="section">
+    <div class="container" style="text-align: center;">
+      <h2 class="section-title" style="margin-bottom: 12px;">更多项目即将到来</h2>
+      <p class="section-desc" style="margin-left: auto; margin-right: auto; margin-bottom: 32px;">
+        我们正在构建更多AI原生工具，加入我们，一起定义未来
+      </p>
+      <a href="https://github.com/youbanzhishi" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        在 GitHub 上关注我们 →
+      </a>
+    </div>
+  </section>
+</BaseLayout>
